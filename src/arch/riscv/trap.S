@@ -79,6 +79,9 @@ end_trap_from_user:
     .option arch, +v, +d
     # UserContext starts with 34 XLEN words.  Save four groups of eight
     # whole vector registers; this feature currently targets VLEN=128.
+    csrr t0, vstart
+    STORE_SP t0, 98
+    csrwi vstart, 0
     addi t0, sp, 34 * XLENB
     vs8r.v v0, (t0)
     addi t0, t0, 128
@@ -87,10 +90,8 @@ end_trap_from_user:
     vs8r.v v16, (t0)
     addi t0, t0, 128
     vs8r.v v24, (t0)
-    csrr t0, vstart
     csrr t1, vl
     csrr t2, vtype
-    STORE_SP t0, 98
     STORE_SP t1, 99
     STORE_SP t2, 100
     csrr t0, vcsr
@@ -218,6 +219,7 @@ trap_return:
     beqz t3, 1f
     .option push
     .option arch, +v, +d
+    csrwi vstart, 0
     addi t2, sp, 34 * XLENB
     vl8re8.v v0, (t2)
     addi t2, t2, 128
