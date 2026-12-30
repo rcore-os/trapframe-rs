@@ -1,2 +1,2 @@
-window.ALL_CRATES = ["bit_field","bitflags","raw_cpuid","trapframe","volatile","x86_64"];
-//{"start":21,"fragment_lengths":[11,11,12,12,11,9]}
+window.ALL_CRATES = [{"c":"bit_field"},{"c":"bitflags"},{"c":"raw_cpuid"},{"c":"trapframe"},{"c":"volatile"},{"c":"x86_64"}];
+//{"start":21,"fragment_lengths":[17,17,18,18,17,15]}
